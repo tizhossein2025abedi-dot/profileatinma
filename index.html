@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل دانش‌آموزی آکادمی آتی‌نما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2563eb;--navy:#172554;--muted:#64748b;--line:#e6edf6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#f3f8ff,#fbfdff 55%,#edf4ff);font-family:Vazirmatn,Tahoma,sans-serif;color:#172033}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);font-size:20px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 8px 22px #2563eb30}.tag{font-size:12px;color:#31558d;background:#e6f0ff;padding:8px 14px;border-radius:30px}
+main{max-width:1000px;margin:32px auto;padding:0 18px 45px}.login-wrap{max-width:465px;margin:55px auto}.panel{background:white;border:1px solid #e8eef7;border-radius:26px;box-shadow:0 18px 55px #23416b12}.login{padding:38px}.eyebrow{color:var(--blue);font-weight:800;font-size:13px}h1{font-size:27px;color:var(--navy);margin:10px 0 8px}.sub{color:var(--muted);font-size:14px;line-height:2;margin:0 0 25px}label{display:block;font-weight:700;font-size:14px;margin-bottom:9px}input{width:100%;padding:15px;border:1px solid #dbe4f0;border-radius:14px;font:inherit;font-size:18px;text-align:center;direction:ltr;letter-spacing:2px;outline:none}input:focus{border-color:#6b9cff;box-shadow:0 0 0 4px #dbeafe}button{font-family:inherit;border:0;border-radius:13px;padding:12px 18px;font-weight:700;cursor:pointer;transition:.2s}button:hover{transform:translateY(-1px)}.primary{width:100%;margin-top:16px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;box-shadow:0 9px 20px #2563eb30}.error{display:none;margin-top:13px;padding:11px 13px;background:#fff1f2;color:#be123c;border-radius:12px;font-size:13px}.hint{font-size:12px;line-height:1.9;color:#8190a5;margin:17px 0 0}
+.dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0 22px}.dashboard-head h1{margin:5px 0 0;font-size:25px}.logout{background:#fff1f2;color:#be123c}.profile{padding:27px;background:#fff;border:1px solid #e8eef7;border-radius:24px;box-shadow:0 14px 40px #23416b0d}.person{display:flex;align-items:center;gap:18px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}.photo{width:100px;height:100px;object-fit:cover;border-radius:23px;border:4px solid #f0f5ff;background:#eaf1fb}.person h2{margin:0 0 7px;color:var(--navy);font-size:22px}.person p{margin:0;color:var(--muted);font-size:13px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{background:#f8faff;border:1px solid #edf2f8;border-radius:15px;padding:14px}.field span{display:block;font-size:12px;color:#8090a5;margin-bottom:7px}.field strong{font-size:14px;overflow-wrap:anywhere}.admin-note{background:#eff6ff;border:1px solid #dbeafe;color:#1e40af;border-radius:14px;padding:13px 15px;font-size:13px;margin-bottom:16px}.students{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.student{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:15px;padding:14px}.student strong{display:block;font-size:14px}.student small{font-size:12px;color:var(--muted)}.view{background:#edf4ff;color:#2454a6;white-space:nowrap}.back{margin-top:18px}.footer{text-align:center;color:#91a0b5;font-size:12px;margin-top:30px}
+@media(max-width:600px){header{padding:0 5%;height:72px}.tag{display:none}.login{padding:28px 22px}.login-wrap{margin:35px auto}.fields,.students{grid-template-columns:1fr}.profile{padding:19px}.photo{width:82px;height:82px}.person h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">آ</div><span>آکادمی آتی‌نما</span></div><div class="tag">سامانه اختصاصی دانش‌آموزان</div></header>
+<main>
+<section id="loginView" class="login-wrap">
+ <div class="panel login">
+  <div class="eyebrow">خوش آمدید</div><h1>ورود به پنل دانش‌آموزی</h1>
+  <p class="sub">کد ملی خود را وارد کنید تا وارد پروفایل شوید.</p>
+  <form id="loginForm">
+   <label for="codeInput">کد ملی خود را وارد کنید</label>
+   <input id="codeInput" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="۱۰ رقم کد ملی" required>
+   <button class="primary" type="submit">ورود به پروفایل</button>
+   <div id="error" class="error">این کد ملی در سامانه ثبت نشده است.</div>
+  </form>
+  <p class="hint">برای ورود فقط همین یک کادر وجود دارد؛ کد ملی نقش رمز ورود را نیز دارد.</p>
+ </div>
+</section>
+<section id="dashboard" hidden>
+ <div class="dashboard-head"><div><div class="eyebrow">پنل کاربری</div><h1 id="pageTitle">پروفایل</h1></div><button class="logout" id="logout">خروج از حساب</button></div>
+ <div id="adminArea" hidden>
+  <div class="admin-note">حساب مدیر — فقط مشاهده: مدیر می‌تواند پروفایل هر ۷ دانش‌آموز را ببیند و امکان ویرایش اطلاعات ندارد.</div>
+  <div class="profile"><h2 style="margin:0;color:#172554;font-size:19px">فهرست دانش‌آموزان</h2><div id="studentList" class="students"></div></div>
+  <div id="adminProfile" class="profile back" hidden></div>
+ </div>
+ <div id="studentArea" hidden><div id="studentProfile" class="profile"></div></div>
+</section>
+<div class="footer">آکادمی آتی‌نما · پنل دانش‌آموزی</div>
+</main>
+<script>
+// نسخه نمایشی: این اطلاعات داخل کد سایت قابل مشاهده‌اند. برای اطلاعات واقعی دانش‌آموزان
+// از سامانه دارای سرور، ورود امن و پایگاه داده استفاده کنید.
+const ADMIN_CODE = "5070473581";
+
+// اطلاعات ۷ دانش‌آموز را پیش از استفاده آزمایشی در این قسمت جایگزین کنید.
+// photo می‌تواند لینک مستقیم عکس پرسنلی باشد.
+const students = [
+ {code:"1111111111",firstName:"نام",lastName:"دانش‌آموز اول",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"ششم"},
+ {code:"2222222222",firstName:"نام",lastName:"دانش‌آموز دوم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"ششم"},
+ {code:"3333333333",firstName:"نام",lastName:"دانش‌آموز سوم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"هفتم"},
+ {code:"4444444444",firstName:"نام",lastName:"دانش‌آموز چهارم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"هفتم"},
+ {code:"5555555555",firstName:"نام",lastName:"دانش‌آموز پنجم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"هشتم"},
+ {code:"6666666666",firstName:"نام",lastName:"دانش‌آموز ششم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"هشتم"},
+ {code:"7777777777",firstName:"نام",lastName:"دانش‌آموز هفتم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"نهم"}
+];
+const $=id=>document.getElementById(id);
+const fallback="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="100%" height="100%" rx="24" fill="#eaf1fb"/><circle cx="80" cy="58" r="27" fill="#9bb7df"/><path d="M30 145c5-34 25-49 50-49s45 15 50 49" fill="#9bb7df"/></svg>');
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function profileHTML(s){return `<div class="person"><img class="photo" src="${s.photo?safe(s.photo):fallback}" onerror="this.src='${fallback}'" alt="عکس پرسنلی"><div><h2>${safe(s.firstName)} ${safe(s.lastName)}</h2><p>دانش‌آموز آکادمی آتی‌نما</p></div></div><div class="fields">
+<div class="field"><span>نام</span><strong>${safe(s.firstName)}</strong></div>
+<div class="field"><span>نام خانوادگی</span><strong>${safe(s.lastName)}</strong></div>
+<div class="field"><span>تاریخ تولد</span><strong>${safe(s.birth)}</strong></div>
+<div class="field"><span>دوره انتخابی</span><strong>${safe(s.course)}</strong></div>
+<div class="field"><span>کد ملی</span><strong>${safe(s.code)}</strong></div>
+<div class="field"><span>پایه تحصیلی</span><strong>${safe(s.grade)}</strong></div>
+<div class="field"><span>مجموعه آموزشی</span><strong>آکادمی آتی‌نما</strong></div>
+</div>`;}
+function showAdminProfile(s){$("adminProfile").innerHTML=profileHTML(s);$("adminProfile").hidden=false;$("adminProfile").scrollIntoView({behavior:"smooth",block:"start"});}
+function enter(code){
+ $("loginView").hidden=true;$("dashboard").hidden=false;$("adminArea").hidden=true;$("studentArea").hidden=true;$("adminProfile").hidden=true;
+ if(code===ADMIN_CODE){
+  $("pageTitle").textContent="مدیریت دانش‌آموزان";$("adminArea").hidden=false;$("studentList").innerHTML="";
+  students.forEach(s=>{const row=document.createElement("div");row.className="student";const info=document.createElement("div");const n=document.createElement("strong");n.textContent=s.firstName+" "+s.lastName;const g=document.createElement("small");g.textContent="پایه "+s.grade;info.append(n,g);const b=document.createElement("button");b.className="view";b.textContent="مشاهده پروفایل";b.addEventListener("click",()=>showAdminProfile(s));row.append(info,b);$("studentList").append(row);});
+ }else{
+  const s=students.find(x=>x.code===code);
+  if(!s){logout();$("error").style.display="block";return;}
+  $("pageTitle").textContent="پروفایل دانش‌آموز";$("studentArea").hidden=false;$("studentProfile").innerHTML=profileHTML(s);
+ }
+}
+function logout(){$("dashboard").hidden=true;$("loginView").hidden=false;$("codeInput").value="";$("error").style.display="none";$("adminProfile").hidden=true;}
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();const code=$("codeInput").value.trim();if(!/^\d{10}$/.test(code)|| (code!==ADMIN_CODE&&!students.some(s=>s.code===code))){$("error").style.display="block";return;}$("error").style.display="none";enter(code);});
+$("logout").addEventListener("click",logout);
+</script>
+</body>
+</html>
