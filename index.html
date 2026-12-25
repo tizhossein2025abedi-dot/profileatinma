@@ -29,13 +29,13 @@ main{max-width:1000px;margin:32px auto;padding:0 18px 45px}.login-wrap{max-width
    <button class="primary" type="submit">ورود به پروفایل</button>
    <div id="error" class="error">این کد ملی در سامانه ثبت نشده است.</div>
   </form>
-  <p class="hint">برای ورود فقط همین یک کادر وجود دارد؛ کد ملی نقش رمز ورود را نیز دارد.</p>
+  <p class="hint">آتی نما رمز موفقیت</p>
  </div>
 </section>
 <section id="dashboard" hidden>
  <div class="dashboard-head"><div><div class="eyebrow">پنل کاربری</div><h1 id="pageTitle">پروفایل</h1></div><button class="logout" id="logout">خروج از حساب</button></div>
  <div id="adminArea" hidden>
-  <div class="admin-note">حساب مدیر — فقط مشاهده: مدیر می‌تواند پروفایل هر ۷ دانش‌آموز را ببیند و امکان ویرایش اطلاعات ندارد.</div>
+  <div class="admin-note">مدیریت.</div>
   <div class="profile"><h2 style="margin:0;color:#172554;font-size:19px">فهرست دانش‌آموزان</h2><div id="studentList" class="students"></div></div>
   <div id="adminProfile" class="profile back" hidden></div>
  </div>
@@ -51,7 +51,7 @@ const ADMIN_CODE = "5070473581";
 // اطلاعات ۷ دانش‌آموز را پیش از استفاده آزمایشی در این قسمت جایگزین کنید.
 // photo می‌تواند لینک مستقیم عکس پرسنلی باشد.
 const students = [
- {code:"1111111111",firstName:"نام",lastName:"دانش‌آموز اول",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"ششم"},
+ {code:"5070528491",firstName:"فاطمه ",lastName:"عابدی",birth:"1394/01/10",course:"آزمونهای شبیه ساز",photo:"https://www.kanoon.ir/FileRepository/Article/Images/523/14050825P914712998.jpg",grade:"ششم"},
  {code:"2222222222",firstName:"نام",lastName:"دانش‌آموز دوم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"ششم"},
  {code:"3333333333",firstName:"نام",lastName:"دانش‌آموز سوم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"هفتم"},
  {code:"4444444444",firstName:"نام",lastName:"دانش‌آموز چهارم",birth:"۱۳۸۹/۰۱/۰۱",course:"آزمونهای شبیه ساز",photo:"",grade:"هفتم"},
